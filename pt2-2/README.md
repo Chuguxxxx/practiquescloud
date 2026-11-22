@@ -18,28 +18,6 @@ Todo el código está en este repositorio y se puede reproducir con los comandos
 
 ---
 
-## 2. Resumen de requisitos
-
-| Requisito | Estado | Evidencia |
-|---|---|---|
-| Proveedor AWS en `us-east-1` | Cumplido | `versions.tf` y captura 14 |
-| VPC `VPC-03` con `10.0.0.0/16` | Cumplido | Capturas 01, 02 y 10 |
-| Subred pública A `10.0.1.0/24` en `us-east-1a` | Cumplido | Captura 03 |
-| Subred pública B `10.0.2.0/24` en `us-east-1b` | Cumplido | Captura 04 |
-| Asignación automática de IP pública | Cumplido | Capturas 03 y 04 |
-| Internet Gateway asociado a la VPC | Cumplido | Capturas 05 y 11 |
-| Ruta `0.0.0.0/0` hacia el IGW | Cumplido | Captura 11 |
-| Tabla de rutas asociada a las dos subredes | Cumplido | Captura 11 |
-| SSH desde `0.0.0.0/0` | Cumplido | Captura 12 |
-| ICMP desde `10.0.0.0/16` | Cumplido | Captura 12 |
-| Todo el tráfico saliente permitido | Cumplido | Captura 12 |
-| Dos EC2 `t3.micro` con Amazon Linux | Cumplido | Capturas 06, 07 y 13 |
-| `ec2-a` en la subred A y `ec2-b` en la subred B | Cumplido | Captura 13 |
-| Par de claves `vockey` en ambas instancias | Cumplido | Capturas 08 y 13 |
-| Estructura del repositorio y README | Cumplido | Repositorio en GitHub |
-
----
-
 ## 3. Arquitectura desplegada
 
 | Recurso | Nombre | Identificador / valor |
@@ -503,7 +481,7 @@ La IP pública puede ser distinta si las instancias se han reiniciado.
 
 ## 11. Limpieza de recursos
 
-Al terminar la práctica pedí autorización y ejecuté `terraform destroy`.
+Al terminar la práctica y ejecuté `terraform destroy`.
 
 ```bash
 terraform destroy -input=false -auto-approve
@@ -531,25 +509,7 @@ Eliminé la infraestructura para no consumir el presupuesto del laboratorio. Se 
 
 ---
 
-## 12. Relación con la rúbrica
-
-He revisado los cinco criterios del DOCX. Todos están cumplidos.
-
-| Criterio | Peso | Estado | Evidencia |
-|---|---:|---|---|
-| 1. Provider, VPC y subredes | 20% | Cumplido | `versions.tf`, `main.tf`, capturas 01, 02, 03, 04, 10 y 16 |
-| 2. Internet Gateway y tablas de rutas | 15% | Cumplido | Capturas 05, 11 y 16 |
-| 3. Security Group | 20% | Cumplido | Capturas 09, 12 y 16 |
-| 4. Instancias EC2 y etiquetado | 25% | Cumplido | Capturas 06, 07, 08, 13, 16 y 17 |
-| 5. Repositorio y documentación | 20% | Cumplido | Estructura, README, captura 15 y las 18 imágenes de `assets/` |
-
-La verificación automática contra AWS ha devuelto **39/39 comprobaciones correctas**.
-
-Las pruebas de conectividad confirman que SSH funciona en las dos instancias y que ICMP está restringido desde fuera de la VPC.
-
----
-
-## 13. Conclusiones
+## 12. Conclusiones
 
 He aprendido a describir una red completa de AWS con Terraform.
 
