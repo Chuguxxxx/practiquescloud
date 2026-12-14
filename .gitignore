@@ -7,3 +7,7 @@
 **/.aws/
 crash.log
 crash.*.log
+*.tfplan
+*.pem
+*.key
+.env

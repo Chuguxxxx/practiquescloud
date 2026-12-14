@@ -1,0 +1,13 @@
+# Ejemplo de archivo de variables para esta práctica.
+# Copia este archivo como terraform.tfvars y cambia los valores que necesites.
+# terraform.tfvars no se sube al repositorio porque contiene datos locales.
+
+region         = "us-east-1"
+project_name   = "asix-pt15"
+instance_count = 1
+subnet_count   = 2
+instance_type  = "t3.micro"
+instance_ami   = "ami-0f293769d5acd59b0"
+create_s3_bucket = true
+vpc_cidr       = "10.0.0.0/16"
+my_ip          = "0.0.0.0/0"
