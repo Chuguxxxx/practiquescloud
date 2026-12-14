@@ -56,6 +56,8 @@ practiquescloud
 
 El archivo `.gitignore` excluye el estado de Terraform, los planes guardados, las variables locales y las claves. El archivo `.terraform.lock.hcl` sí se incluye para fijar la versión del proveedor.
 
+El repositorio ya contenía otras prácticas del módulo. En este documento se describe únicamente la carpeta `pt-1-5`.
+
 Repositorio: <https://github.com/Chuguxxxx/practiquescloud>
 
 ## 3. Requisitos previos
